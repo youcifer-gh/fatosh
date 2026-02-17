@@ -65,6 +65,7 @@ export interface SiteContent {
   telegram: string;
   whatsapp: string;
   twitter: string;
+  googleAnalyticsId?: string;
 }
 
 export interface SchemaInfo {

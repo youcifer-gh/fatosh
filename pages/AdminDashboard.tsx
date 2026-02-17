@@ -26,7 +26,7 @@ const AdminDashboard: React.FC = () => {
 
   // CMS State
   const [cmsContent, setCmsContent] = useState<SiteContent | null>(null);
-  const [activeSubTab, setActiveSubTab] = useState<'general' | 'hero' | 'services' | 'trust' | 'journey' | 'about' | 'faq' | 'social'>('general');
+  const [activeSubTab, setActiveSubTab] = useState<'general' | 'hero' | 'services' | 'trust' | 'journey' | 'about' | 'faq' | 'social' | 'analytics'>('general');
   const [isSaving, setIsSaving] = useState(false);
 
   const fetchData = async () => {
@@ -333,6 +333,7 @@ const AdminDashboard: React.FC = () => {
               { id: 'about', label: 'درباره ما', icon: <Users size={16} /> },
               { id: 'faq', label: 'سوالات متداول', icon: <BookOpen size={16} /> },
               { id: 'social', label: 'رسانه و سئو', icon: <Globe size={16} /> },
+              { id: 'analytics', label: 'آنالیتیکس', icon: <BarChart3 size={16} /> },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -680,6 +681,92 @@ const AdminDashboard: React.FC = () => {
                       <label className="text-[10px] font-black text-slate-400 uppercase mr-1">توضیحات متا (SEO Description)</label>
                       <textarea rows={4} className="w-full bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 text-sm font-bold" value={cmsContent.seoDescription} onChange={e => setCmsContent({ ...cmsContent, seoDescription: e.target.value })} />
                     </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeSubTab === 'analytics' && (
+              <div className="space-y-8 animate-in fade-in duration-300">
+                <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-3xl border border-indigo-100">
+                  <div className="flex items-start gap-4 mb-6">
+                    <div className="bg-indigo-600 p-3 rounded-2xl text-white">
+                      <BarChart3 size={24} />
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-black text-indigo-950">Google Analytics</h4>
+                      <p className="text-xs text-indigo-700 mt-1">ردیابی و تحلیل بازدیدکنندگان وب‌سایت</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-6">
+                    <div className="space-y-3">
+                      <label className="text-xs font-black text-indigo-900 flex items-center gap-2">
+                        <span className="bg-indigo-600 text-white px-2 py-0.5 rounded-md text-[9px]">TRACKING ID</span>
+                        شناسه ردیابی گوگل آنالیتیکس
+                      </label>
+                      <input
+                        type="text"
+                        dir="ltr"
+                        placeholder="G-XXXXXXXXXX یا UA-XXXXXXXXX"
+                        className="w-full bg-white border-2 border-indigo-200 rounded-xl px-5 py-4 text-sm font-bold focus:ring-4 focus:ring-indigo-100 focus:border-indigo-400 outline-none transition-all"
+                        value={cmsContent.googleAnalyticsId || ''}
+                        onChange={e => setCmsContent({ ...cmsContent, googleAnalyticsId: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-indigo-100 space-y-4">
+                      <h5 className="text-xs font-black text-indigo-950 flex items-center gap-2">
+                        <Info size={14} className="text-indigo-600" />
+                        راهنمای دسترسی به شناسه ردیابی
+                      </h5>
+                      <div className="space-y-2 text-xs text-slate-700 leading-relaxed">
+                        <p className="flex items-start gap-2">
+                          <span className="bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black flex-shrink-0 mt-0.5">۱</span>
+                          <span>به <a href="https://analytics.google.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-bold hover:underline">Google Analytics</a> بروید و وارد حساب کاربری خود شوید.</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black flex-shrink-0 mt-0.5">۲</span>
+                          <span>از منوی تنظیمات (Admin)، گزینه <strong>Property Settings</strong> را انتخاب کنید.</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black flex-shrink-0 mt-0.5">۳</span>
+                          <span>شناسه ردیابی (Tracking ID) را کپی کنید. این شناسه با <code className="bg-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">G-</code> یا <code className="bg-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">UA-</code> شروع می‌شود.</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black flex-shrink-0 mt-0.5">۴</span>
+                          <span>شناسه را در فیلد بالا وارد کرده و فراموش نکنید که دکمه "ذخیره تمامی تغییرات" را بزنید.</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="bg-amber-50 border border-amber-200 p-5 rounded-2xl">
+                      <div className="flex items-start gap-3">
+                        <div className="text-amber-600 flex-shrink-0 mt-0.5">
+                          <Info size={18} />
+                        </div>
+                        <div className="text-xs text-amber-900 leading-relaxed">
+                          <p className="font-black mb-1">توجه مهم:</p>
+                          <p>پس از ذخیره شناسه ردیابی، برای فعال شدن کامل Google Analytics، نیاز است که اسکریپت آنالیتیکس را در فایل <code className="bg-amber-200 px-1.5 py-0.5 rounded text-[10px] font-mono">index.html</code> پروژه خود قرار دهید. در صورت نیاز به راهنمایی، با توسعه‌دهنده وب‌سایت تماس بگیرید.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {cmsContent.googleAnalyticsId && (
+                      <div className="bg-green-50 border border-green-200 p-5 rounded-2xl">
+                        <div className="flex items-start gap-3">
+                          <div className="text-green-600 flex-shrink-0 mt-0.5">
+                            <CheckCircle2 size={18} />
+                          </div>
+                          <div className="text-xs text-green-900">
+                            <p className="font-black mb-1">شناسه ذخیره شده:</p>
+                            <code className="bg-green-200 px-3 py-1.5 rounded-lg text-xs font-mono block mt-2 text-green-950" dir="ltr">
+                              {cmsContent.googleAnalyticsId}
+                            </code>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
